@@ -153,3 +153,51 @@ export const questionnaires = [
     href: '/files/fragebogen-vorsorgevollmacht-patientenverfuegung.pdf',
   },
 ] as const;
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  photo: string;
+  phone?: string;
+};
+
+export const notary: TeamMember & { bio: string[] } = {
+  name: 'Julia Schellenbach',
+  role: 'Notarin',
+  photo: '/images/team/julia-schellenbach.jpg',
+  bio: [
+    'Abitur am Görres-Gymnasium in Koblenz',
+    'Studium der Rechtswissenschaften an den Universitäten in Trier und Bonn nebst Fachspezifischer Fremdsprachenausbildung im anglo-amerikanischen Recht',
+    'Referendariat in Koblenz',
+    'Seit 2010 Notarassessorin bei der Notarkammer Koblenz mit Verwendung in den Notariaten in Bingen am Rhein und Andernach; Notariatsverwalterin in Linz am Rhein, Hillesheim und Koblenz',
+    'Von 2013 bis 2020 Notarin mit dem Amtssitz in Nassau als Amtsnachfolgerin u.a. des Notars Dr. Joachim Mädrich',
+    'Seit 2020 Notarin in Lahnstein als Amtsnachfolgerin u.a. des Notars Dr. Sascha Suda',
+  ],
+};
+
+export const team: TeamMember[] = [
+  {
+    name: 'Saranda Stolla',
+    role: 'Notarfachangestellte',
+    photo: '/images/team/saranda-stolla.jpg',
+    phone: '+49 (0) 2621 - 1874-0',
+  },
+  {
+    name: 'Jasmina Rekić',
+    role: 'Notarangestellte',
+    photo: '/images/team/jasmina-rekic.jpg',
+    phone: '+49 (0) 2621 - 1874-0',
+  },
+  {
+    name: 'Janja Orsolić',
+    role: 'Notarfachangestellte',
+    photo: '/images/team/janja-orsolic.jpg',
+    phone: '+49 (0) 2621 - 1874-0',
+  },
+  {
+    name: 'Ionela Pritzl',
+    role: 'Büroangestellte',
+    photo: '/images/team/ionela-pritzl.jpg',
+    phone: '+49 (0) 2621 - 1874-0',
+  },
+];
