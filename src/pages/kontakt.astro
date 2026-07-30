@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout title={`Kontakt | ${site.name}`} description="Kontakt und Anfahrt zur Notarin Julia Schellenbach in Lahnstein.">
@@ -16,6 +17,15 @@ import { site } from '../data/site';
   <section class="section">
     <div class="container contact-grid">
       <div>
+        <figure class="contact-photo">
+          <img
+            src={withBase('/images/photos/form.jpg')}
+            width="800"
+            height="600"
+            alt=""
+            loading="lazy"
+          />
+        </figure>
         <h2>Adresse</h2>
         <h3>{site.name}</h3>
         <p>
@@ -51,6 +61,16 @@ import { site } from '../data/site';
     grid-template-columns: 1fr 1.2fr;
     gap: var(--space-7);
     align-items: start;
+  }
+
+  .contact-photo {
+    margin: 0 0 var(--space-5);
+  }
+
+  .contact-photo img {
+    width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-soft);
   }
 
   @media (max-width: 860px) {

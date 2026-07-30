@@ -25,23 +25,19 @@ npm run preview
 
 Without a key, the form stays disabled and shows mailto/phone fallback.
 
-## Deploy to GitHub Pages (temporary)
+## Deploy to GitHub Pages
 
-1. Push this repo to GitHub.
-2. **Settings → Pages → Source:** GitHub Actions.
-3. Add secret `PUBLIC_WEB3FORMS_KEY` (optional but needed for the form).
-4. Push to `main` (workflow: `.github/workflows/deploy.yml`).
+```bash
+npm run deploy
+```
 
-### Project site vs user site
+This builds the site and pushes `dist/` to the `gh-pages` branch (with `.nojekyll` so Astro’s `_astro` assets are served).
 
-- **User/org site** (`https://USER.github.io`): in `astro.config.mjs` set `site` to that URL and keep `base: '/'`.
-- **Project site** (`https://USER.github.io/REPO/`): set `site: 'https://USER.github.io'` and `base: '/REPO/'`.
+**One-time repo setting:** [Pages settings](https://github.com/m-bock/page-notariat/settings/pages) → **Deploy from a branch** → `gh-pages` / `/ (root)`.
 
-Then rebuild / push again.
+Site URL: https://m-bock.github.io/page-notariat/
 
-Later you can point `notarin-schellenbach.de` at any static host and reuse the same `dist/` output.
-
-## Content notes
+### Contact form (Web3Forms)
 
 - Practice data lives in `src/data/site.ts`.
 - `public/crest.svg` is a placeholder mark — replace with the official crest/logo when available.

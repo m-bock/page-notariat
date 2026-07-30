@@ -3,51 +3,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { serviceTeasers, site } from '../data/site';
-
-const base = import.meta.env.BASE_URL;
-const withBase = (href: string) =>
-  href === '/' ? base : `${base.replace(/\/$/, '')}${href}`;
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout>
   <section class="hero">
-    <div class="hero-media" aria-hidden="true"></div>
-    <div class="container hero-content">
-      <p class="eyebrow" style="color: var(--color-accent-soft);">Notariat Lahnstein</p>
-      <h1>Notarielle Beratung und Beurkundung</h1>
-      <p class="hero-lead">
-        {site.tagline}<br />
-        {site.heroLead}
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={withBase('/kontakt')}>Anfahrt &amp; Kontakt</a>
-        <a class="btn btn-ghost" href="#leistungen">Unsere Leistungen</a>
+    <div class="hero-bg" aria-hidden="true">
+      <img class="hero-justice" src={withBase('/images/icons/justice.svg')} alt="" />
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow" style="color: var(--color-accent);">Notariat Lahnstein</p>
+        <h1>Notarielle Beratung und Beurkundung</h1>
+        <p class="hero-lead">
+          {site.tagline}<br />
+          {site.heroLead}
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('/kontakt')}>Anfahrt &amp; Kontakt</a>
+          <a class="btn btn-secondary" href="#leistungen">Unsere Leistungen</a>
+        </div>
       </div>
+      <figure class="hero-portrait">
+        <img
+          src={withBase('/images/photos/notarin.jpg')}
+          width="690"
+          height="800"
+          alt="Notarin Julia Schellenbach"
+        />
+      </figure>
     </div>
   </section>
 
   <section class="section">
-    <div class="container intro">
-      <p class="eyebrow">Willkommen</p>
-      <h2>Wir begleiten Sie gerne bei Ihren Anliegen.</h2>
-      <h3 class="intro-sub">
-        Ob Immobilienkaufvertrag, Testament, Gesellschaftsvertrag oder eine Unterschriftsbeglaubigung.
-      </h3>
-      <div class="intro-body">
-        <p>Meine Mitarbeiter und ich sind gerne für Sie da.</p>
-        <p>
-          Vor der Beurkundung von Verträgen beraten wir Sie eingehend und fertigen auf Basis Ihrer
-          Vorgaben einen passgenauen notariellen Entwurf. Selbstverständlich erhalten Sie diesen
-          vorab zur Prüfung. Im Rahmen des Beurkundungstermins erhalten Sie nochmals die Gelegenheit
-          zu einer umfassenden Durchsprache und Erläuterung Ihres Vertrages. Im Anschluss an die
-          notarielle Beurkundung kümmern sich meine Mitarbeiter und ich um den Vollzug der Urkunde.
-        </p>
-        <p>Ihre Zufriedenheit ist unsere Motivation.</p>
-        <p class="sign-off">
-          Herzlichst,<br /><br />
-          Ihre Julia Schellenbach<br />
-          <em>Notarin in Lahnstein</em>
-        </p>
+    <div class="container intro-grid">
+      <div class="intro">
+        <p class="eyebrow">Willkommen</p>
+        <h2>Wir begleiten Sie gerne bei Ihren Anliegen.</h2>
+        <h3 class="intro-sub">
+          Ob Immobilienkaufvertrag, Testament, Gesellschaftsvertrag oder eine
+          Unterschriftsbeglaubigung.
+        </h3>
+        <div class="intro-body">
+          <p>Meine Mitarbeiter und ich sind gerne für Sie da.</p>
+          <p>
+            Vor der Beurkundung von Verträgen beraten wir Sie eingehend und fertigen auf Basis Ihrer
+            Vorgaben einen passgenauen notariellen Entwurf. Selbstverständlich erhalten Sie diesen
+            vorab zur Prüfung. Im Rahmen des Beurkundungstermins erhalten Sie nochmals die
+            Gelegenheit zu einer umfassenden Durchsprache und Erläuterung Ihres Vertrages. Im
+            Anschluss an die notarielle Beurkundung kümmern sich meine Mitarbeiter und ich um den
+            Vollzug der Urkunde.
+          </p>
+          <p>Ihre Zufriedenheit ist unsere Motivation.</p>
+          <p class="sign-off">
+            Herzlichst,<br /><br />
+            Ihre Julia Schellenbach<br />
+            <em>Notarin in Lahnstein</em>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -66,42 +79,73 @@ const withBase = (href: string) =>
   </section>
 
   <section class="section">
-    <div class="container team-teaser">
-      <p class="eyebrow">Ein Team aus Spezialisten</p>
-      <h2>Kompetente Mitarbeiter und gute Zusammenarbeit</h2>
-      <p>
-        Sie erhalten die bestmögliche Lösung für Ihr Anliegen. Gesellschaft und Wirtschaft sind in
-        stetigem Wandel. Deshalb fördern wir die Verbesserung von Wissen und Qualifikation und
-        stellen eine starke Teamkompetenz her. Unsere Nachwuchskräfte bilden wir mit viel Zeit und
-        Sorgfalt aus.
-      </p>
-      <p><strong>Möchten Sie mehr über uns wissen?</strong></p>
-      <a class="btn btn-primary" href={withBase('/ueber-uns')}>Ja, mehr erfahren</a>
+    <div class="container media-split">
+      <figure class="media-figure">
+        <img
+          src={withBase('/images/photos/team.jpg')}
+          width="500"
+          height="280"
+          alt="Zusammenarbeit im Team"
+          loading="lazy"
+        />
+      </figure>
+      <div class="team-teaser">
+        <p class="eyebrow">Ein Team aus Spezialisten</p>
+        <h2>Kompetente Mitarbeiter und gute Zusammenarbeit</h2>
+        <p>
+          Sie erhalten die bestmögliche Lösung für Ihr Anliegen. Gesellschaft und Wirtschaft sind in
+          stetigem Wandel. Deshalb fördern wir die Verbesserung von Wissen und Qualifikation und
+          stellen eine starke Teamkompetenz her. Unsere Nachwuchskräfte bilden wir mit viel Zeit und
+          Sorgfalt aus.
+        </p>
+        <p><strong>Möchten Sie mehr über uns wissen?</strong></p>
+        <a class="btn btn-primary" href={withBase('/ueber-uns')}>Ja, mehr erfahren</a>
+      </div>
     </div>
   </section>
 
   <section class="section section-muted">
-    <div class="container costs">
-      <h2>Was kostet ein Notar?</h2>
-      <p>
-        Bundesweit müssen alle Notare ihre Gebühren nach dem Gerichts- und Notarkostengesetz
-        berechnen. Durch Beauftragte des Präsidenten des Landgerichts werden die Rechnungen in
-        regelmäßigen Abständen überprüft.
-      </p>
-      <p>
-        Wenn Sie wissen möchten, welche Kosten unsere Tätigkeit im Einzelfall auslöst, rufen Sie uns
-        gerne an.
-      </p>
-      <p class="costs-phone">
-        <a href={site.phoneHref}>{site.phone}</a>
-        <span aria-hidden="true"> · </span>
-        <a href={`mailto:${site.email}`}>E-Mail</a>
-      </p>
+    <div class="container media-split reverse">
+      <div class="costs">
+        <h2>Was kostet ein Notar?</h2>
+        <p>
+          Bundesweit müssen alle Notare ihre Gebühren nach dem Gerichts- und Notarkostengesetz
+          berechnen. Durch Beauftragte des Präsidenten des Landgerichts werden die Rechnungen in
+          regelmäßigen Abständen überprüft.
+        </p>
+        <p>
+          Wenn Sie wissen möchten, welche Kosten unsere Tätigkeit im Einzelfall auslöst, rufen Sie
+          uns gerne an.
+        </p>
+        <p class="costs-phone">
+          <a href={site.phoneHref}>{site.phone}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`mailto:${site.email}`}>E-Mail</a>
+        </p>
+      </div>
+      <figure class="media-figure">
+        <img
+          src={withBase('/images/photos/kosten.jpg')}
+          width="540"
+          height="430"
+          alt=""
+          loading="lazy"
+        />
+      </figure>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
+    <div class="container form-split">
+      <figure class="form-figure">
+        <img
+          src={withBase('/images/photos/form.jpg')}
+          width="800"
+          height="600"
+          alt=""
+          loading="lazy"
+        />
+      </figure>
       <ContactForm />
     </div>
   </section>
@@ -110,44 +154,51 @@ const withBase = (href: string) =>
 <style>
   .hero {
     position: relative;
-    min-height: min(78vh, 40rem);
-    display: grid;
-    align-items: end;
-    color: white;
     overflow: hidden;
+    padding: var(--space-7) 0;
+    background:
+      linear-gradient(180deg, rgba(247, 245, 241, 0.2), rgba(247, 245, 241, 0.85)),
+      radial-gradient(ellipse at 80% 20%, rgba(154, 123, 79, 0.12), transparent 50%);
   }
 
-  .hero-media {
+  .hero-bg {
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(105deg, rgba(21, 42, 69, 0.92) 0%, rgba(30, 58, 95, 0.72) 48%, rgba(30, 58, 95, 0.45) 100%),
-      linear-gradient(180deg, transparent 40%, rgba(21, 42, 69, 0.55) 100%),
-      radial-gradient(circle at 70% 40%, #3d5f8a 0%, #1e3a5f 55%, #12233a 100%);
-    transform: scale(1.02);
+    pointer-events: none;
+  }
+
+  .hero-justice {
+    position: absolute;
+    right: -4%;
+    top: 8%;
+    width: min(42vw, 28rem);
+    opacity: 0.08;
     animation: hero-pan 18s ease-in-out infinite alternate;
   }
 
-  .hero-content {
+  .hero-grid {
     position: relative;
     z-index: 1;
-    padding: var(--space-8) 0 var(--space-7);
-    max-width: 40rem;
-    margin-left: max(1rem, calc((100% - var(--width)) / 2));
-    margin-right: auto;
-    width: min(100% - 2rem, 40rem);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .hero-content {
+    max-width: 36rem;
+    padding-bottom: var(--space-4);
     animation: hero-rise 0.9s ease-out both;
   }
 
   .hero h1 {
-    color: white;
     margin-bottom: var(--space-4);
   }
 
   .hero-lead {
     font-size: 1.15rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-ink-muted);
     margin-bottom: var(--space-5);
   }
 
@@ -155,6 +206,31 @@ const withBase = (href: string) =>
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-navy);
+    border-color: var(--color-navy);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-navy);
+    color: white;
+  }
+
+  .hero-portrait {
+    margin: 0;
+    justify-self: end;
+    width: min(100%, 22rem);
+    animation: hero-rise 1.1s ease-out 0.1s both;
+  }
+
+  .hero-portrait img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
   }
 
   .intro {
@@ -183,9 +259,29 @@ const withBase = (href: string) =>
     margin-top: var(--space-6);
   }
 
-  .team-teaser,
-  .costs {
-    max-width: 46rem;
+  .media-split,
+  .form-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .media-split.reverse .media-figure {
+    order: 2;
+  }
+
+  .media-figure,
+  .form-figure {
+    margin: 0;
+  }
+
+  .media-figure img,
+  .form-figure img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
   }
 
   .costs-phone {
@@ -199,10 +295,10 @@ const withBase = (href: string) =>
 
   @keyframes hero-pan {
     from {
-      transform: scale(1.02) translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
     }
     to {
-      transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+      transform: translate3d(-2%, 2%, 0);
     }
   }
 
@@ -217,19 +313,37 @@ const withBase = (href: string) =>
     }
   }
 
-  @media (max-width: 800px) {
-    .service-grid {
+  @media (max-width: 860px) {
+    .hero-grid,
+    .service-grid,
+    .media-split,
+    .form-split {
       grid-template-columns: 1fr;
     }
 
-    .hero {
-      min-height: 28rem;
+    .media-split.reverse .media-figure {
+      order: 0;
+    }
+
+    .hero-portrait {
+      justify-self: center;
+      width: min(100%, 18rem);
+    }
+
+    .hero-justice {
+      width: 70vw;
+      opacity: 0.06;
+    }
+
+    .form-figure {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-media,
-    .hero-content {
+    .hero-justice,
+    .hero-content,
+    .hero-portrait {
       animation: none;
     }
   }

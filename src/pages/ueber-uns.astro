@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-
-const base = import.meta.env.BASE_URL;
-const withBase = (href: string) =>
-  href === '/' ? base : `${base.replace(/\/$/, '')}${href}`;
+import { withBase } from '../lib/paths';
 ---
 
-<BaseLayout title={`Über uns | ${site.name}`} description="Team und Arbeitsweise der Notarin Julia Schellenbach in Lahnstein.">
+<BaseLayout
+  title={`Über uns | ${site.name}`}
+  description="Team und Arbeitsweise der Notarin Julia Schellenbach in Lahnstein."
+>
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow" style="color: var(--color-accent-soft);">Über uns</p>
@@ -17,40 +17,89 @@ const withBase = (href: string) =>
   </section>
 
   <section class="section">
-    <div class="container prose narrow">
-      <h2>Kompetente Mitarbeiter und gute Zusammenarbeit</h2>
-      <p>
-        Sie erhalten die bestmögliche Lösung für Ihr Anliegen. Gesellschaft und Wirtschaft sind in
-        stetigem Wandel. Deshalb fördern wir die Verbesserung von Wissen und Qualifikation und
-        stellen eine starke Teamkompetenz her.
-      </p>
-      <p>Unsere Nachwuchskräfte bilden wir mit viel Zeit und Sorgfalt aus.</p>
-      <p>
-        Vor der Beurkundung von Verträgen beraten wir Sie eingehend und fertigen auf Basis Ihrer
-        Vorgaben einen passgenauen notariellen Entwurf. Selbstverständlich erhalten Sie diesen vorab
-        zur Prüfung. Im Rahmen des Beurkundungstermins erhalten Sie nochmals die Gelegenheit zu einer
-        umfassenden Durchsprache und Erläuterung Ihres Vertrages. Im Anschluss an die notarielle
-        Beurkundung kümmern sich meine Mitarbeiter und ich um den Vollzug der Urkunde.
-      </p>
-      <p>Ihre Zufriedenheit ist unsere Motivation.</p>
-      <p class="sign-off">
-        Herzlichst,<br /><br />
-        Ihre Julia Schellenbach<br />
-        <em>Notarin in Lahnstein</em>
-      </p>
-      <p>
-        <a class="btn btn-primary" href={withBase('/kontakt')}>Kontakt aufnehmen</a>
-      </p>
+    <div class="container about-grid">
+      <figure class="about-photo">
+        <img
+          src={withBase('/images/photos/notarin.jpg')}
+          width="690"
+          height="800"
+          alt="Notarin Julia Schellenbach"
+        />
+      </figure>
+      <div class="prose">
+        <h2>Kompetente Mitarbeiter und gute Zusammenarbeit</h2>
+        <p>
+          Sie erhalten die bestmögliche Lösung für Ihr Anliegen. Gesellschaft und Wirtschaft sind in
+          stetigem Wandel. Deshalb fördern wir die Verbesserung von Wissen und Qualifikation und
+          stellen eine starke Teamkompetenz her.
+        </p>
+        <p>Unsere Nachwuchskräfte bilden wir mit viel Zeit und Sorgfalt aus.</p>
+        <p>
+          Vor der Beurkundung von Verträgen beraten wir Sie eingehend und fertigen auf Basis Ihrer
+          Vorgaben einen passgenauen notariellen Entwurf. Selbstverständlich erhalten Sie diesen
+          vorab zur Prüfung. Im Rahmen des Beurkundungstermins erhalten Sie nochmals die Gelegenheit
+          zu einer umfassenden Durchsprache und Erläuterung Ihres Vertrages. Im Anschluss an die
+          notarielle Beurkundung kümmern sich meine Mitarbeiter und ich um den Vollzug der Urkunde.
+        </p>
+        <p>Ihre Zufriedenheit ist unsere Motivation.</p>
+        <p class="sign-off">
+          Herzlichst,<br /><br />
+          Ihre Julia Schellenbach<br />
+          <em>Notarin in Lahnstein</em>
+        </p>
+        <figure class="team-photo">
+          <img
+            src={withBase('/images/photos/team.jpg')}
+            width="500"
+            height="280"
+            alt="Zusammenarbeit im Team"
+            loading="lazy"
+          />
+        </figure>
+        <p>
+          <a class="btn btn-primary" href={withBase('/kontakt')}>Kontakt aufnehmen</a>
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .narrow {
-    max-width: 46rem;
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .about-photo,
+  .team-photo {
+    margin: 0;
+  }
+
+  .about-photo img,
+  .team-photo img {
+    width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .team-photo {
+    margin: var(--space-6) 0;
   }
 
   .sign-off {
     margin: var(--space-6) 0;
+  }
+
+  @media (max-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+      max-width: 18rem;
+      margin-inline: auto;
+    }
   }
 </style>

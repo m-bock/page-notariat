@@ -5,6 +5,6 @@ import { defineConfig } from 'astro/config';
 // For a custom domain later, set site to that domain and base to '/'.
 export default defineConfig({
   site: 'https://m-bock.github.io',
-  base: '/page-notariat',
+  base: '/page-notariat/',
   trailingSlash: 'never',
 });

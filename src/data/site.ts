@@ -43,6 +43,7 @@ export type ServiceTeaser = {
   id: string;
   title: string;
   subtitle: string;
+  icon: string;
   items: string[];
 };
 
@@ -51,6 +52,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'immobilien',
     title: 'Immobilien und Grundstücke',
     subtitle: 'Immobilien und Grundstücke',
+    icon: '/images/services/immobilien.svg',
     items: [
       'Kaufverträge über Grundbesitz oder Wohnungseigentum',
       'Kauf vom Bauträger / Gestaltung von Bauträgerverträgen',
@@ -64,6 +66,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'erbrecht',
     title: 'Erben und Vererben',
     subtitle: 'Erbrecht und Schenkungsverträge',
+    icon: '/images/services/erbrecht.svg',
     items: [
       'Gestaltung und Beurkundung von Testamenten und Erbverträgen',
       'Erbscheinsanträge',
@@ -76,6 +79,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'gesellschaften',
     title: 'Unternehmen und Gesellschaftsrecht',
     subtitle: 'Unternehmen und Gesellschaften',
+    icon: '/images/services/gesellschaften.svg',
     items: [
       'Gründung von Gesellschaften (Personen- und Kapitalgesellschaften)',
       'Registeranmeldungen',
@@ -89,6 +93,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'vorsorge',
     title: 'Vorsorge, Vollmacht & Betreuung',
     subtitle: 'Vorsorge',
+    icon: '/images/services/vorsorge.svg',
     items: [
       'Generalvollmachten',
       'Vorsorgevollmachten',
@@ -100,6 +105,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'familie',
     title: 'Ehe, Partnerschaft und Familie',
     subtitle: 'Ehe, Partnerschaft und Familie',
+    icon: '/images/services/familie.svg',
     items: [
       'Eheverträge',
       'Lebenspartnerschaftsverträge',
@@ -112,6 +118,7 @@ export const serviceTeasers: ServiceTeaser[] = [
     id: 'beglaubigungen',
     title: 'Beglaubigungen',
     subtitle: 'Beglaubigungen',
+    icon: '/images/services/beglaubigungen.svg',
     items: [
       'Beglaubigungen von Dokumenten z.B. unter Vollmachten und Auslandsdokumenten',
       'Einholen der Apostille',
