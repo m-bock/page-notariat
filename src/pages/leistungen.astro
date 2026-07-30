@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { serviceTeasers, site } from '../data/site';
+import PdfDownload from '../components/PdfDownload.astro';
+import { questionnaires, serviceTeasers, site } from '../data/site';
 import { withBase } from '../lib/paths';
+
+const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === section);
 ---
 
 <BaseLayout
@@ -85,6 +88,7 @@ import { withBase } from '../lib/paths';
         zwingenden Schutz des Erwerbers von Bauträgerobjekten.
       </p>
       <p>Gerne beraten wir Sie über Immobiliengeschäfte im Rahmen eines persönlichen Gesprächs.</p>
+      {pdfsFor('immobilien').map((q) => <PdfDownload href={q.href} label={q.label} />)}
     </div>
   </section>
 
@@ -113,6 +117,11 @@ import { withBase } from '../lib/paths';
         amtlichen Verwahrung abgeliefert. Alle bedeutenden Urkunden zur Bestimmung der Erben sind im
         Zentralen Testamentsregister der Bundesnotarkammer (ZTR) erfasst.
       </p>
+      {
+        pdfsFor('erbrecht')
+          .filter((q) => q.id === 'testament')
+          .map((q) => <PdfDownload href={q.href} label={q.label} />)
+      }
       <h3>Komplexe rechtliche Situation</h3>
       <p>
         Selbst der „Normalfall“ von Ehegatten mit nur gemeinsamen Kindern und einem selbst genutzten
@@ -153,6 +162,11 @@ import { withBase } from '../lib/paths';
         Übergabeverträge. Gerne bespreche ich mit Ihnen gemeinsam Ihre individuellen Vorstellungen und
         helfe Ihnen dabei, diese in eine ganzheitliche und rechtssichere Gestaltung zu überführen.
       </p>
+      {
+        pdfsFor('erbrecht')
+          .filter((q) => q.id === 'schenkung')
+          .map((q) => <PdfDownload href={q.href} label={q.label} />)
+      }
     </div>
   </section>
 
@@ -204,6 +218,7 @@ import { withBase } from '../lib/paths';
         Gerne erläutere ich Ihnen die Unterschiede und gestalte die Dokumente passgenau zu Ihrer
         Lebenssituation.
       </p>
+      {pdfsFor('vorsorge').map((q) => <PdfDownload href={q.href} label={q.label} />)}
     </div>
   </section>
 

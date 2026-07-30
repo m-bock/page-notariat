@@ -126,3 +126,30 @@ export const serviceTeasers: ServiceTeaser[] = [
     ],
   },
 ];
+
+export const questionnaires = [
+  {
+    id: 'kaufvertrag',
+    section: 'immobilien',
+    label: 'Fragebogen: Kaufvertrag Immobilien',
+    href: '/files/fragebogen-kaufvertrag-immobilien.pdf',
+  },
+  {
+    id: 'testament',
+    section: 'erbrecht',
+    label: 'Fragebogen: Testament / Erbvertrag',
+    href: '/files/fragebogen-testamente-erbvertraege.pdf',
+  },
+  {
+    id: 'schenkung',
+    section: 'erbrecht',
+    label: 'Fragebogen: Schenkungsvertrag',
+    href: '/files/fragebogen-schenkung-immobilien.pdf',
+  },
+  {
+    id: 'vorsorge',
+    section: 'vorsorge',
+    label: 'Fragebogen: Vorsorgevollmacht / Patientenverfügung',
+    href: '/files/fragebogen-vorsorgevollmacht-patientenverfuegung.pdf',
+  },
+] as const;
