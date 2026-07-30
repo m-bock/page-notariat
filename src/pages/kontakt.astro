@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Kontakt | ${site.name}`} description="Kontakt und Anfahrt zur Notarin Julia Schellenbach in Lahnstein.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow" style="color: var(--color-accent-soft);">Kontakt</p>
+      <h1>Kontakt</h1>
+      <p>Unverbindlich anfragen oder persönlich vorbeikommen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2>Adresse</h2>
+        <h3>{site.name}</h3>
+        <p>
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}
+        </p>
+        <p>
+          Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
+          Telefax: {site.fax}<br />
+          E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <h3>Öffnungszeiten</h3>
+        <p>
+          {site.hours.label}:<br />
+          {site.hours.time}
+        </p>
+        <p>
+          <a class="btn btn-primary" href={site.mapUrl} target="_blank" rel="noopener noreferrer">
+            Anfahrt auf OpenStreetMap
+          </a>
+        </p>
+      </div>
+      <div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

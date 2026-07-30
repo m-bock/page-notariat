@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { serviceTeasers, site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (href: string) =>
+  href === '/' ? base : `${base.replace(/\/$/, '')}${href}`;
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <p class="eyebrow" style="color: var(--color-accent-soft);">Notariat Lahnstein</p>
+      <h1>Notarielle Beratung und Beurkundung</h1>
+      <p class="hero-lead">
+        {site.tagline}<br />
+        {site.heroLead}
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase('/kontakt')}>Anfahrt &amp; Kontakt</a>
+        <a class="btn btn-ghost" href="#leistungen">Unsere Leistungen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro">
+      <p class="eyebrow">Willkommen</p>
+      <h2>Wir begleiten Sie gerne bei Ihren Anliegen.</h2>
+      <h3 class="intro-sub">
+        Ob Immobilienkaufvertrag, Testament, Gesellschaftsvertrag oder eine Unterschriftsbeglaubigung.
+      </h3>
+      <div class="intro-body">
+        <p>Meine Mitarbeiter und ich sind gerne für Sie da.</p>
+        <p>
+          Vor der Beurkundung von Verträgen beraten wir Sie eingehend und fertigen auf Basis Ihrer
+          Vorgaben einen passgenauen notariellen Entwurf. Selbstverständlich erhalten Sie diesen
+          vorab zur Prüfung. Im Rahmen des Beurkundungstermins erhalten Sie nochmals die Gelegenheit
+          zu einer umfassenden Durchsprache und Erläuterung Ihres Vertrages. Im Anschluss an die
+          notarielle Beurkundung kümmern sich meine Mitarbeiter und ich um den Vollzug der Urkunde.
+        </p>
+        <p>Ihre Zufriedenheit ist unsere Motivation.</p>
+        <p class="sign-off">
+          Herzlichst,<br /><br />
+          Ihre Julia Schellenbach<br />
+          <em>Notarin in Lahnstein</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="leistungen">
+    <div class="container">
+      <p class="eyebrow">Unsere Leistungen</p>
+      <h2>Wie können wir helfen?</h2>
+      <div class="service-grid">
+        {serviceTeasers.map((service) => <ServiceCard service={service} compact />)}
+      </div>
+      <p class="section-cta">
+        <a class="btn btn-primary" href={withBase('/leistungen')}>Detaillierte Informationen</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container team-teaser">
+      <p class="eyebrow">Ein Team aus Spezialisten</p>
+      <h2>Kompetente Mitarbeiter und gute Zusammenarbeit</h2>
+      <p>
+        Sie erhalten die bestmögliche Lösung für Ihr Anliegen. Gesellschaft und Wirtschaft sind in
+        stetigem Wandel. Deshalb fördern wir die Verbesserung von Wissen und Qualifikation und
+        stellen eine starke Teamkompetenz her. Unsere Nachwuchskräfte bilden wir mit viel Zeit und
+        Sorgfalt aus.
+      </p>
+      <p><strong>Möchten Sie mehr über uns wissen?</strong></p>
+      <a class="btn btn-primary" href={withBase('/ueber-uns')}>Ja, mehr erfahren</a>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container costs">
+      <h2>Was kostet ein Notar?</h2>
+      <p>
+        Bundesweit müssen alle Notare ihre Gebühren nach dem Gerichts- und Notarkostengesetz
+        berechnen. Durch Beauftragte des Präsidenten des Landgerichts werden die Rechnungen in
+        regelmäßigen Abständen überprüft.
+      </p>
+      <p>
+        Wenn Sie wissen möchten, welche Kosten unsere Tätigkeit im Einzelfall auslöst, rufen Sie uns
+        gerne an.
+      </p>
+      <p class="costs-phone">
+        <a href={site.phoneHref}>{site.phone}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={`mailto:${site.email}`}>E-Mail</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(78vh, 40rem);
+    display: grid;
+    align-items: end;
+    color: white;
+    overflow: hidden;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(21, 42, 69, 0.92) 0%, rgba(30, 58, 95, 0.72) 48%, rgba(30, 58, 95, 0.45) 100%),
+      linear-gradient(180deg, transparent 40%, rgba(21, 42, 69, 0.55) 100%),
+      radial-gradient(circle at 70% 40%, #3d5f8a 0%, #1e3a5f 55%, #12233a 100%);
+    transform: scale(1.02);
+    animation: hero-pan 18s ease-in-out infinite alternate;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8) 0 var(--space-7);
+    max-width: 40rem;
+    margin-left: max(1rem, calc((100% - var(--width)) / 2));
+    margin-right: auto;
+    width: min(100% - 2rem, 40rem);
+    animation: hero-rise 0.9s ease-out both;
+  }
+
+  .hero h1 {
+    color: white;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .intro {
+    max-width: 46rem;
+  }
+
+  .intro-sub {
+    color: var(--color-ink-muted);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.15rem;
+  }
+
+  .sign-off {
+    margin-top: var(--space-5);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .section-cta {
+    margin-top: var(--space-6);
+  }
+
+  .team-teaser,
+  .costs {
+    max-width: 46rem;
+  }
+
+  .costs-phone {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .costs-phone a {
+    text-decoration: none;
+  }
+
+  @keyframes hero-pan {
+    from {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: 28rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media,
+    .hero-content {
+      animation: none;
+    }
+  }
+</style>

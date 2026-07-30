@@ -1,0 +1,278 @@
+---
+import { nav, site } from '../data/site';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const base = import.meta.env.BASE_URL;
+const withBase = (href: string) =>
+  href === '/' ? base : `${base.replace(/\/$/, '')}${href}`;
+---
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="utility">
+  <div class="container utility-inner">
+    <p class="utility-hours">
+      <span class="utility-full">{site.hours.label}: {site.hours.time}</span>
+      <span class="utility-short">{site.hours.short}: {site.hours.timeShort}</span>
+    </p>
+    <p class="utility-address">{site.address.full}</p>
+    <p class="utility-contact">
+      <a href={site.phoneHref}>{site.phone}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={withBase('/')}>
+      <img
+        class="brand-crest"
+        src={`${base}crest.svg`}
+        width="56"
+        height="64"
+        alt="Wappen Rheinland-Pfalz"
+      />
+      <span class="brand-text">
+        <span class="brand-name">{site.name}</span>
+        <span class="brand-place">Notarin in Lahnstein</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Menü</span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" data-nav>
+      <ul>
+        {
+          nav.map((item) => {
+            const href = withBase(item.href);
+            const current =
+              item.href === '/'
+                ? pathname === '/' || pathname === ''
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <li>
+                <a href={href} aria-current={current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const navEl = document.querySelector('[data-nav]');
+  if (toggle && navEl) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      navEl.classList.toggle('is-open', !open);
+    });
+  }
+</script>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--color-navy);
+    color: white;
+    padding: 0.75rem 1rem;
+    z-index: 100;
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .utility {
+    background: var(--color-navy-deep);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.875rem;
+  }
+
+  .utility-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.55rem;
+  }
+
+  .utility p {
+    margin: 0;
+  }
+
+  .utility a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+  }
+
+  .utility a:hover {
+    color: var(--color-accent-soft);
+  }
+
+  .utility-short {
+    display: none;
+  }
+
+  .site-header {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.85rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand:hover {
+    color: inherit;
+  }
+
+  .brand-crest {
+    width: 3rem;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--color-navy-deep);
+    line-height: 1.2;
+  }
+
+  .brand-place {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--color-navy);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.55rem;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--color-navy);
+    border-radius: 1px;
+  }
+
+  @media (max-width: 820px) {
+    .utility-address {
+      display: none;
+    }
+
+    .utility-full {
+      display: none;
+    }
+
+    .utility-short {
+      display: inline;
+    }
+
+    .nav-toggle {
+      display: flex;
+    }
+
+    .site-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      display: none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .site-nav.is-open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      padding: 0.5rem 1rem 1rem;
+    }
+
+    .header-inner {
+      position: relative;
+    }
+  }
+</style>

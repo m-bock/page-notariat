@@ -1,0 +1,80 @@
+---
+import type { ServiceTeaser } from '../data/site';
+
+interface Props {
+  service: ServiceTeaser;
+  compact?: boolean;
+}
+
+const { service, compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const link = `${base.replace(/\/$/, '')}/leistungen#${service.id}`;
+---
+
+<article class:list={['service', { compact }]} id={Astro.props.compact ? undefined : service.id}>
+  <h3 class="service-title">
+    {compact ? <a href={link}>{service.title}</a> : service.title}
+  </h3>
+  {!compact && <p class="service-sub">{service.subtitle}</p>}
+  <ul>
+    {service.items.map((item) => <li>{item}</li>)}
+  </ul>
+  {
+    compact && (
+      <p class="more">
+        <a href={link}>Mehr erfahren</a>
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .service {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service:last-child {
+    border-bottom: 0;
+  }
+
+  .service.compact {
+    padding: var(--space-5);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    height: 100%;
+  }
+
+  .service-title {
+    margin-bottom: var(--space-3);
+  }
+
+  .service-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .service-title a:hover {
+    color: var(--color-navy-soft);
+  }
+
+  .service-sub {
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    margin-top: calc(-1 * var(--space-2));
+  }
+
+  .more {
+    margin: var(--space-3) 0 0;
+    font-weight: 600;
+  }
+
+  .more a {
+    text-decoration: none;
+  }
+
+  .more a:hover {
+    text-decoration: underline;
+  }
+</style>

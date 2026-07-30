@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceTeasers, site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const withBase = (href: string) =>
+  href === '/' ? base : `${base.replace(/\/$/, '')}${href}`;
+---
+
+<BaseLayout
+  title={`Leistungen | ${site.name}`}
+  description="Notarielle Leistungen: Immobilien, Erbrecht, Gesellschaften, Vorsorge, Familie und Beglaubigungen."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow" style="color: var(--color-accent-soft);">Leistungen</p>
+      <h1>Unsere Leistungen</h1>
+      <p>Notarielle Beratung und Beurkundung – verständlich und rechtssicher.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose narrow">
+      <h2>Notarielle Leistungen</h2>
+      <p>
+        Immer, wenn Rechtsgeschäfte weitreichende persönliche und wirtschaftliche Folgen für Sie,
+        Ihr Unternehmen und oder das Gemeinwesen haben, schreibt der Gesetzgeber die Form der
+        notariellen Beurkundung vor.
+      </p>
+      <p>
+        Als Notarin bin ich zuständig für Beurkundungen von Verträgen und Erklärungen jeder Art,
+        Beglaubigungen von Unterschriften und Abschriften.
+      </p>
+      <p>
+        Sie erhalten im Vorfeld stets eine fachlich fundierte und strategische Beratung. Im
+        Mittelpunkt stehen immer Ihre Anliegen, Sorgen und Nöte, die wir zunächst gemeinsam
+        erörtern. Ich erläutere Ihnen die gesetzlichen Rahmenbedingungen, kläre Sie über mögliche
+        Rechtsfolgen auf und finde mit Ihnen Lösungen, die den Interessen aller Beteiligten gerecht
+        werden.
+      </p>
+      <p>Notarielle Verträge sorgen für Klarheit, Transparenz und Streitvermeidung.</p>
+
+      <nav class="toc" aria-label="Leistungsbereiche">
+        <h2>Themenübersicht</h2>
+        <ul>
+          {serviceTeasers.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="immobilien">
+    <div class="container prose narrow">
+      <p class="eyebrow">Immobilien und Grundstücke</p>
+      <h2>Kauf und Verkauf von Immobilien</h2>
+      <h3>Kauf von Haus, Grundstück oder Eigentumswohnung</h3>
+      <p>
+        Der Erwerb oder die Veräußerung einer Immobilie hat für die meisten Beteiligten eine
+        herausragende Bedeutung. Deshalb benötigen beide Parteien eine sachgemäße und ausgewogene
+        Beratung und Vertragsgestaltung. Aus diesem Grund sieht der Gesetzgeber für alle
+        Immobiliengeschäfte die notarielle Beurkundung vor.
+      </p>
+      <p>
+        Als Notarin sorge ich für eine ausgewogene rechtliche Gestaltung. Zunächst bespreche ich mit
+        Ihnen Ihre Vorstellung und berate über entsprechende Regelungsmöglichkeiten. Auf dieser
+        Grundlage wird ein ausgewogener und Interessen ausgleichender Entwurf gefertigt, der mit dem
+        Einverständnis beider Parteien beurkundet wird.
+      </p>
+      <p>Zu einer interessengerechten Gestaltung gehören z.B. folgende Regelungen:</p>
+      <ul>
+        <li>Absicherung der Ansprüche von Käufer (Einzug und Eigentumserwerb) und Verkäufer (Kaufpreiszahlung)</li>
+        <li>Regelungen zur vertraglichen Gewährleistung, insbesondere der Haftung für Sach- und Rechtsmängel</li>
+        <li>Umgang mit Belastungen im Grundbuch (Übernahme oder Löschung)</li>
+        <li>Besitzübergang, Übergang von Nutzungen und Lasten</li>
+        <li>Erschließungskosten und sonstige Lasten des Grundstücks</li>
+        <li>sowie ggf. weitere Einzelfragen (z.B. hinsichtlich fehlender Baugenehmigungen, Teilflächenverkäufe etc.)</li>
+      </ul>
+      <p>
+        Besonderheiten gelten im Rahmen des Immobilienrechts bei Wohnungseigentum und
+        Bauträgervorhaben. Im Bereich des Wohnungseigentums berate ich Sie z.B. bei dessen Begründung
+        durch Erstellung von Teilungserklärungen oder beim Verkauf von Wohnungseigentum. Bei
+        Bauträgervorhaben berate ich Bauträger vom Erwerb des Grundstückes bis zu dessen Verkauf oder
+        dem Verkauf einzelner Einheiten. Besonderes Augenmerk gilt dabei auch dem gesetzlich
+        zwingenden Schutz des Erwerbers von Bauträgerobjekten.
+      </p>
+      <p>Gerne beraten wir Sie über Immobiliengeschäfte im Rahmen eines persönlichen Gesprächs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="erbrecht">
+    <div class="container prose narrow">
+      <p class="eyebrow">Erbrecht und Schenkungsverträge</p>
+      <h2>Erbrecht</h2>
+      <h3>Testamente und Erbverträge</h3>
+      <p>
+        Das deutsche Recht sieht eine sog. gesetzliche Erbfolge vor, nach der ein Erblasser beerbt
+        wird. Der Erblasser kann auf seine Erbfolge allerdings erheblichen Einfluss nehmen, indem er
+        selbst eine Erbfolge durch eine Verfügung von Todes wegen regelt. Hierdurch kann der
+        Erblasser sowohl regeln, wer seine Erben werden und mit welchem Anteil diese seine Erben
+        werden sollen. Auch kann er bestimmte Personen ganz von seiner Erbfolge ausschließen oder
+        bestimmte Vermögensgegenstände einzelnen Personen über ein sog. Vermächtnis zuwenden.
+      </p>
+      <p>
+        Als Mittel für eine solche Verfügung kommen die Errichtung eines Testaments (auch in Gestalt
+        eines sog. gemeinschaftlichen Ehegattentestaments) oder eines Erbvertrages in Betracht. Ein
+        Testament kann durch Ihren Notar oder als eigenhändiges Schriftstück errichtet werden. Ein
+        Erbvertrag – der oftmals gerade unter Ehegatten das Mittel der Wahl darstellt – muss
+        notariell beurkundet werden.
+      </p>
+      <p>
+        Die errichteten Verfügungen von Todes wegen werden an das Nachlassgericht verschlossen zur
+        amtlichen Verwahrung abgeliefert. Alle bedeutenden Urkunden zur Bestimmung der Erben sind im
+        Zentralen Testamentsregister der Bundesnotarkammer (ZTR) erfasst.
+      </p>
+      <h3>Komplexe rechtliche Situation</h3>
+      <p>
+        Selbst der „Normalfall“ von Ehegatten mit nur gemeinsamen Kindern und einem selbst genutzten
+        Eigenheim hält Überraschungen bereit, wie z.B. den Pflichtteil von Kindern. Insbesondere in
+        folgenden Fällen ist die Rechtslage so kompliziert, dass eine notarielle Beratung und
+        Beurkundung dringend zu empfehlen sind:
+      </p>
+      <ul>
+        <li>Nichteheliche Lebensgemeinschaften</li>
+        <li>Ehepartner in zweiter Ehe, mit oder ohne ersteheliche Kinder</li>
+        <li>Patchworkfamilien, also bei nicht nur gemeinsamen Kindern</li>
+        <li>Unternehmen im Nachlass, auch wegen der Kreditwürdigkeit bei Banken und steuerlichen Fragen</li>
+        <li>Behinderte oder finanziell bedürftige Familienangehörige</li>
+        <li>Drohender Streit zwischen den Erben</li>
+        <li>Fremde Staatsangehörigkeit</li>
+        <li>(Zweit-)Wohnsitz im Ausland</li>
+        <li>Große Vermögenswerte, insbesondere auch wegen der Erbschaftssteuer</li>
+        <li>Gesellschaftsanteile im Nachlass</li>
+      </ul>
+      <h3>Schenkungsverträge und vorweggenommene Erbfolge</h3>
+      <p>
+        Vielfach bietet es sich an, Vorstellungen von der Nachfolge in das eigene Vermögen bereits zu
+        Lebzeiten umzusetzen. Diese sog. vorweggenommene Erbfolge bietet verschiedene Vorteile:
+      </p>
+      <ul>
+        <li>
+          der Erblasser kann bereits zu Lebzeiten für klare Verhältnisse hinsichtlich seiner
+          Nachfolge sorgen, insbesondere kann für eine gleichmäßige Verteilung des Vermögens gesorgt
+          werden;
+        </li>
+        <li>
+          erbschaftsteuerliche Freibeträge können bereits frühzeitig und damit möglicherweise
+          mehrfach ausgenutzt werden.
+        </li>
+      </ul>
+      <p>
+        Mittel einer solchen vorweggenommenen Erbfolge sind insbesondere Schenkungs- oder
+        Übergabeverträge. Gerne bespreche ich mit Ihnen gemeinsam Ihre individuellen Vorstellungen und
+        helfe Ihnen dabei, diese in eine ganzheitliche und rechtssichere Gestaltung zu überführen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="gesellschaften">
+    <div class="container prose narrow">
+      <p class="eyebrow">Unternehmen und Gesellschaften</p>
+      <h2>Unternehmens- und Gesellschaftsrecht</h2>
+      <p>
+        Als Notarin begleite ich Sie und Ihr Unternehmen von der Gründung über die laufende
+        Verwaltung von Unternehmen bis hin zur Unternehmensnachfolge. Gerne wirke ich dabei auch mit
+        Ihren weiteren Beratern, z.B. Steuerberatern und Rechtsanwälten zusammen.
+      </p>
+      <h3>Gründung von Gesellschaften</h3>
+      <p>
+        Die Gründung von Personen- und Kapitalgesellschaften erfordert in vielen Fällen die
+        notarielle Beurkundung. Ich berate Sie zur geeigneten Rechtsform und fertige Gesellschafts-
+        und Satzungsurkunden sowie die erforderlichen Registeranmeldungen.
+      </p>
+      <h3>Laufende Veränderungen und Umstrukturierungen</h3>
+      <p>
+        Dazu gehören Änderungen von Gesellschaftsverträgen und Satzungen, Anteilsübertragungen,
+        Beurkundung von Unternehmenskaufverträgen sowie Umwandlungen und Umstrukturierungen
+        (Verschmelzung, Spaltung, Formwechsel, Einbringungen).
+      </p>
+      <h3>Unternehmensnachfolge</h3>
+      <p>
+        Die Nachfolge in Unternehmen verdient eine vorausschauende Gestaltung. Ich unterstütze Sie
+        bei Regelungen zur Unternehmensnachfolge und Anteilsübertragungen – auch im Zusammenspiel mit
+        erbrechtlichen und familienrechtlichen Fragen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="vorsorge">
+    <div class="container prose narrow">
+      <p class="eyebrow">Vorsorge</p>
+      <h2>Vorsorge, Vollmacht &amp; Betreuung</h2>
+      <p>
+        Mit einer rechtzeitigen Vorsorge behalten Sie die Kontrolle darüber, wer in Ihrem Namen
+        handeln darf, wenn Sie selbst dazu nicht mehr in der Lage sind.
+      </p>
+      <ul>
+        <li>Generalvollmachten</li>
+        <li>Vorsorgevollmachten</li>
+        <li>Betreuungsvollmachten</li>
+        <li>Patientenverfügungen</li>
+      </ul>
+      <p>
+        Gerne erläutere ich Ihnen die Unterschiede und gestalte die Dokumente passgenau zu Ihrer
+        Lebenssituation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="familie">
+    <div class="container prose narrow">
+      <p class="eyebrow">Ehe, Partnerschaft und Familie</p>
+      <h2>Ehe, Partnerschaft und Familie</h2>
+      <p>
+        Familiäre Verhältnisse verdienen klare und ausgewogene Regelungen – vor, während und nach
+        einer Ehe oder Partnerschaft.
+      </p>
+      <ul>
+        <li>Eheverträge</li>
+        <li>Lebenspartnerschaftsverträge</li>
+        <li>Verträge für nichteheliche Lebensgemeinschaften</li>
+        <li>Scheidungsvereinbarungen</li>
+        <li>Adoption</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="beglaubigungen">
+    <div class="container prose narrow">
+      <p class="eyebrow">Beglaubigungen</p>
+      <h2>Beglaubigungen</h2>
+      <ul>
+        <li>Beglaubigungen von Dokumenten z.B. unter Vollmachten und Auslandsdokumenten</li>
+        <li>Einholen der Apostille</li>
+        <li>Erstellen von beglaubigten Abschriften von Urkunden aller Art</li>
+      </ul>
+      <p>
+        <a class="btn btn-primary" href={withBase('/kontakt')}>Termin vereinbaren</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .toc {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--color-border);
+  }
+
+  .toc h2 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .toc ul {
+    margin: 0;
+    columns: 2;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 640px) {
+    .toc ul {
+      columns: 1;
+    }
+  }
+</style>

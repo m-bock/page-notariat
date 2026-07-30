@@ -1,0 +1,121 @@
+export const site = {
+  name: 'Notarin Julia Schellenbach',
+  title: 'Notarin in Lahnstein | Julia Schellenbach',
+  description:
+    'Notarielle Beratung und Beurkundung in Lahnstein. Persönlich. Neutral. Rechtssicher.',
+  email: 'info@notarin-schellenbach.de',
+  phone: '+49 (0) 2621 - 1874-0',
+  phoneHref: 'tel:+49262118740',
+  fax: '+49 (0) 2621 - 1874-22',
+  address: {
+    street: 'Nordallee 6',
+    zip: '56112',
+    city: 'Lahnstein',
+    full: 'Nordallee 6, 56112 Lahnstein',
+  },
+  hours: {
+    label: 'Montag bis Freitag',
+    short: 'Mo bis Fr',
+    time: '8.00 Uhr - 17.30 Uhr',
+    timeShort: '8.00 - 17.30 Uhr',
+  },
+  vatId: 'DE290423122',
+  chamber: {
+    name: 'Notarkammer Koblenz',
+    street: 'Hohenzollernstraße 18',
+    zipCity: '56068 Koblenz',
+  },
+  mapUrl:
+    'https://www.openstreetmap.org/?mlat=50.3015&mlon=7.6054#map=17/50.3015/7.6054',
+  tagline: 'Persönlich. Neutral. Rechtssicher.',
+  heroLead:
+    'So einfach wie nötig, so verständlich wie möglich. Vereinbaren Sie einen Termin.',
+} as const;
+
+export const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/ueber-uns', label: 'Über uns' },
+  { href: '/leistungen', label: 'Leistungen' },
+  { href: '/kontakt', label: 'Kontakt' },
+] as const;
+
+export type ServiceTeaser = {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: string[];
+};
+
+export const serviceTeasers: ServiceTeaser[] = [
+  {
+    id: 'immobilien',
+    title: 'Immobilien und Grundstücke',
+    subtitle: 'Immobilien und Grundstücke',
+    items: [
+      'Kaufverträge über Grundbesitz oder Wohnungseigentum',
+      'Kauf vom Bauträger / Gestaltung von Bauträgerverträgen',
+      'Aufteilung von Wohnungseigentum',
+      'Schenkung von Immobilien',
+      'Bestellung von Kreditsicherheiten (Grundschulden und Hypotheken), Nießbrauchs- und Wohnungsrechten sowie Dienstbarkeiten (z.B. Geh- und Fahrrechte)',
+      'Weitergabe eines Betriebes mit Immobilien',
+    ],
+  },
+  {
+    id: 'erbrecht',
+    title: 'Erben und Vererben',
+    subtitle: 'Erbrecht und Schenkungsverträge',
+    items: [
+      'Gestaltung und Beurkundung von Testamenten und Erbverträgen',
+      'Erbscheinsanträge',
+      'Erbauseinandersetzungen und Nachlassverteilungen',
+      'Gestaltung und Umsetzung von Maßnahmen der vorweggenommenen Erbfolge (Schenkungsverträge, Übergabeverträge, Übergabe gegen Versorgungsversprechen, Gründung von Familienpools und vermögensverwaltenden Gesellschaften)',
+      'Gestaltung der Unternehmensnachfolge',
+    ],
+  },
+  {
+    id: 'gesellschaften',
+    title: 'Unternehmen und Gesellschaftsrecht',
+    subtitle: 'Unternehmen und Gesellschaften',
+    items: [
+      'Gründung von Gesellschaften (Personen- und Kapitalgesellschaften)',
+      'Registeranmeldungen',
+      'Errichtung und Änderung von Gesellschaftsverträgen und Satzungen',
+      'Beurkundung von Unternehmenskaufverträgen',
+      'Umwandlungen und Umstrukturierungen (Verschmelzung, Spaltung, Formwechsel, Einbringungen)',
+      'Regelungen zur Unternehmensnachfolge und Anteilsübertragungen',
+    ],
+  },
+  {
+    id: 'vorsorge',
+    title: 'Vorsorge, Vollmacht & Betreuung',
+    subtitle: 'Vorsorge',
+    items: [
+      'Generalvollmachten',
+      'Vorsorgevollmachten',
+      'Betreuungsvollmachten',
+      'Patientenverfügungen',
+    ],
+  },
+  {
+    id: 'familie',
+    title: 'Ehe, Partnerschaft und Familie',
+    subtitle: 'Ehe, Partnerschaft und Familie',
+    items: [
+      'Eheverträge',
+      'Lebenspartnerschaftsverträge',
+      'Verträge für nichteheliche Lebensgemeinschaften',
+      'Scheidungsvereinbarungen',
+      'Adoption',
+    ],
+  },
+  {
+    id: 'beglaubigungen',
+    title: 'Beglaubigungen',
+    subtitle: 'Beglaubigungen',
+    items: [
+      'Beglaubigungen von Dokumenten z.B. unter Vollmachten und Auslandsdokumenten',
+      'Einholen der Apostille',
+      'Erstellen von beglaubigten Abschriften von Urkunden aller Art',
+    ],
+  },
+];
