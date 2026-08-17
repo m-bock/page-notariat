@@ -1,6 +1,6 @@
 ---
 import type { ServiceTeaser } from '../data/site';
-import { withBase } from '../lib/paths';
+import { withBase, withBaseAnchor } from '../lib/paths';
 
 interface Props {
   service: ServiceTeaser;
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { service, compact = false } = Astro.props;
-const link = `${withBase('/leistungen')}#${service.id}`;
+const link = withBaseAnchor('/leistungen', service.id);
 ---
 
 <article class:list={['service', { compact }]} id={Astro.props.compact ? undefined : service.id}>

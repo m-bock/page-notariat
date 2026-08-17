@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import ContactLines from '../components/ContactLines.astro';
+import PageHero from '../components/PageHero.astro';
+import PostalAddress from '../components/PostalAddress.astro';
 ---
 
-<BaseLayout title={`Datenschutz | ${site.name}`} description="Datenschutzerklärung der Notarin Julia Schellenbach.">
-  <section class="page-hero">
-    <div class="container">
-      <h1>Datenschutzerklärung</h1>
-    </div>
-  </section>
+<BaseLayout pageTitle="Datenschutz" description="Datenschutzerklärung der Notarin Julia Schellenbach.">
+  <PageHero title="Datenschutzerklärung" />
 
   <section class="section">
     <div class="container prose narrow">
@@ -67,10 +65,8 @@ import { site } from '../data/site';
       <h3>Hinweis zur verantwortlichen Stelle</h3>
       <p>
         Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:<br /><br />
-        Notariat, Julia Schellenbach<br />
-        {site.address.street}, {site.address.zip} {site.address.city}<br />
-        Telefon: {site.phone}<br />
-        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+        <PostalAddress name="Notariat, Julia Schellenbach" inline /><br />
+        <ContactLines linkPhone={false} showFax={false} />
       </p>
 
       <h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>
@@ -177,9 +173,3 @@ import { site } from '../data/site';
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .narrow {
-    max-width: 46rem;
-  }
-</style>

@@ -6,11 +6,15 @@ import { withBase } from '../lib/paths';
 import '../styles/global.css';
 
 interface Props {
+  /** Full document title; overrides `pageTitle`. */
   title?: string;
+  /** Page name, suffixed with the practice name. */
+  pageTitle?: string;
   description?: string;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { title, pageTitle, description = site.description } = Astro.props;
+const documentTitle = title ?? (pageTitle ? `${pageTitle} | ${site.name}` : site.title);
 const canonical = Astro.url.href;
 ---
 
@@ -29,7 +33,7 @@ const canonical = Astro.url.href;
       href="https://fonts.bunny.net/css?family=libre-baskerville:400,400i,700|source-sans-3:400,600,700"
       rel="stylesheet"
     />
-    <title>{title}</title>
+    <title>{documentTitle}</title>
   </head>
   <body>
     <Header />

@@ -1,23 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import PdfDownload from '../components/PdfDownload.astro';
-import { questionnaires, serviceTeasers, site } from '../data/site';
+import { findQuestionnaires, serviceTeasers } from '../data/site';
 import { withBase } from '../lib/paths';
-
-const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === section);
 ---
 
 <BaseLayout
-  title={`Leistungen | ${site.name}`}
+  pageTitle="Leistungen"
   description="Notarielle Leistungen: Immobilien, Erbrecht, Gesellschaften, Vorsorge, Familie und Beglaubigungen."
 >
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow" style="color: var(--color-accent-soft);">Leistungen</p>
-      <h1>Unsere Leistungen</h1>
-      <p>Notarielle Beratung und Beurkundung – verständlich und rechtssicher.</p>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Leistungen"
+    title="Unsere Leistungen"
+    lead="Notarielle Beratung und Beurkundung – verständlich und rechtssicher."
+  />
 
   <section class="section">
     <div class="container prose narrow">
@@ -88,7 +85,7 @@ const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === 
         zwingenden Schutz des Erwerbers von Bauträgerobjekten.
       </p>
       <p>Gerne beraten wir Sie über Immobiliengeschäfte im Rahmen eines persönlichen Gesprächs.</p>
-      {pdfsFor('immobilien').map((q) => <PdfDownload href={q.href} label={q.label} />)}
+      {findQuestionnaires({ section: 'immobilien' }).map((q) => <PdfDownload href={q.href} label={q.label} />)}
     </div>
   </section>
 
@@ -117,11 +114,7 @@ const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === 
         amtlichen Verwahrung abgeliefert. Alle bedeutenden Urkunden zur Bestimmung der Erben sind im
         Zentralen Testamentsregister der Bundesnotarkammer (ZTR) erfasst.
       </p>
-      {
-        pdfsFor('erbrecht')
-          .filter((q) => q.id === 'testament')
-          .map((q) => <PdfDownload href={q.href} label={q.label} />)
-      }
+      {findQuestionnaires({ ids: ['testament'] }).map((q) => <PdfDownload href={q.href} label={q.label} />)}
       <h3>Komplexe rechtliche Situation</h3>
       <p>
         Selbst der „Normalfall“ von Ehegatten mit nur gemeinsamen Kindern und einem selbst genutzten
@@ -162,11 +155,7 @@ const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === 
         Übergabeverträge. Gerne bespreche ich mit Ihnen gemeinsam Ihre individuellen Vorstellungen und
         helfe Ihnen dabei, diese in eine ganzheitliche und rechtssichere Gestaltung zu überführen.
       </p>
-      {
-        pdfsFor('erbrecht')
-          .filter((q) => q.id === 'schenkung')
-          .map((q) => <PdfDownload href={q.href} label={q.label} />)
-      }
+      {findQuestionnaires({ ids: ['schenkung'] }).map((q) => <PdfDownload href={q.href} label={q.label} />)}
     </div>
   </section>
 
@@ -218,7 +207,7 @@ const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === 
         Gerne erläutere ich Ihnen die Unterschiede und gestalte die Dokumente passgenau zu Ihrer
         Lebenssituation.
       </p>
-      {pdfsFor('vorsorge').map((q) => <PdfDownload href={q.href} label={q.label} />)}
+      {findQuestionnaires({ section: 'vorsorge' }).map((q) => <PdfDownload href={q.href} label={q.label} />)}
     </div>
   </section>
 
@@ -257,10 +246,6 @@ const pdfsFor = (section: string) => questionnaires.filter((q) => q.section === 
 </BaseLayout>
 
 <style>
-  .narrow {
-    max-width: 46rem;
-  }
-
   .toc {
     margin-top: var(--space-6);
     padding: var(--space-5);

@@ -1,0 +1,15 @@
+---
+import { emailHref, site } from '../data/site';
+
+interface Props {
+  /** Render the phone number as a `tel:` link. */
+  linkPhone?: boolean;
+  showFax?: boolean;
+}
+
+const { linkPhone = true, showFax = true } = Astro.props;
+---
+
+Telefon: {linkPhone ? <a href={site.phoneHref}>{site.phone}</a> : site.phone}<br />
+{showFax && <Fragment>Telefax: {site.fax}<br /></Fragment>}
+E-Mail: <a href={emailHref}>{site.email}</a><slot />

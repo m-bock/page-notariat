@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { emailHref, site } from '../data/site';
 import { withBase } from '../lib/paths';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
@@ -14,7 +14,7 @@ const privacyHref = withBase('/datenschutz');
     !accessKey && (
       <p class="form-notice" role="status">
         Das Kontaktformular ist noch nicht konfiguriert. Bitte schreiben Sie an{' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a> oder rufen Sie uns an.
+        <a href={emailHref}>{site.email}</a> oder rufen Sie uns an.
       </p>
     )
   }

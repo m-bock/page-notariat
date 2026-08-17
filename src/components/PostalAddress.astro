@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  /** Optional name line above the street. */
+  name?: string;
+  /** Render street and city on one line instead of two. */
+  inline?: boolean;
+}
+
+const { name, inline = false } = Astro.props;
+---
+
+{name && <Fragment>{name}<br /></Fragment>}
+{site.address.street}{inline ? ', ' : <br />}
+{site.address.zip} {site.address.city}

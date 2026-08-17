@@ -5,7 +5,7 @@ import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
-  title={`Über uns | ${site.name}`}
+  pageTitle="Über uns"
   description="Team und Arbeitsweise der Notarin Julia Schellenbach in Lahnstein."
 >
   <section class="page-hero about-hero">
@@ -13,7 +13,7 @@ import { withBase } from '../lib/paths';
       <img src={withBase('/images/team/team-banner.png')} alt="" />
     </div>
     <div class="container hero-copy">
-      <p class="eyebrow" style="color: var(--color-accent-soft);">Über uns</p>
+      <p class="eyebrow">Über uns</p>
       <h1>Gemeinsam für Sie. Als Team.</h1>
       <p>
         Ich bin Amtsnachfolgerin des Notars Dr. Sascha Suda, der die Notarstelle zwischen den Jahren
@@ -39,7 +39,7 @@ import { withBase } from '../lib/paths';
 
   <section class="section section-muted" id="notarin">
     <div class="container notary-grid">
-      <figure class="notary-photo">
+      <figure class="notary-photo media-frame">
         <img
           src={withBase(notary.photo)}
           width="415"
@@ -130,17 +130,13 @@ import { withBase } from '../lib/paths';
   }
 
   .hero-copy h1,
-  .hero-copy p {
+  .hero-copy p:not(.eyebrow) {
     color: white;
   }
 
   .hero-copy p:last-child {
     color: rgba(255, 255, 255, 0.88);
     margin: 0;
-  }
-
-  .narrow {
-    max-width: 46rem;
   }
 
   .notary-grid {
@@ -155,10 +151,7 @@ import { withBase } from '../lib/paths';
   }
 
   .notary-photo img {
-    width: 100%;
     max-width: 22rem;
-    height: auto;
-    box-shadow: var(--shadow-soft);
   }
 
   .tagline {

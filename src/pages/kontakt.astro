@@ -1,23 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import ContactLines from '../components/ContactLines.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+import PageHero from '../components/PageHero.astro';
+import PostalAddress from '../components/PostalAddress.astro';
 import { site } from '../data/site';
 import { withBase } from '../lib/paths';
 ---
 
-<BaseLayout title={`Kontakt | ${site.name}`} description="Kontakt und Anfahrt zur Notarin Julia Schellenbach in Lahnstein.">
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow" style="color: var(--color-accent-soft);">Kontakt</p>
-      <h1>Kontakt</h1>
-      <p>Unverbindlich anfragen oder persönlich vorbeikommen.</p>
-    </div>
-  </section>
+<BaseLayout pageTitle="Kontakt" description="Kontakt und Anfahrt zur Notarin Julia Schellenbach in Lahnstein.">
+  <PageHero eyebrow="Kontakt" title="Kontakt" lead="Unverbindlich anfragen oder persönlich vorbeikommen." />
 
   <section class="section">
     <div class="container contact-grid">
       <div>
-        <figure class="contact-photo">
+        <figure class="contact-photo media-frame">
           <img
             src={withBase('/images/photos/form.jpg')}
             width="800"
@@ -29,18 +27,14 @@ import { withBase } from '../lib/paths';
         <h2>Adresse</h2>
         <h3>{site.name}</h3>
         <p>
-          {site.address.street}<br />
-          {site.address.zip} {site.address.city}
+          <PostalAddress />
         </p>
         <p>
-          Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
-          Telefax: {site.fax}<br />
-          E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          <ContactLines />
         </p>
         <h3>Öffnungszeiten</h3>
         <p>
-          {site.hours.label}:<br />
-          {site.hours.time}
+          <OpeningHours />
         </p>
         <p>
           <a class="btn btn-primary" href={site.mapUrl} target="_blank" rel="noopener noreferrer">
@@ -65,12 +59,6 @@ import { withBase } from '../lib/paths';
 
   .contact-photo {
     margin: 0 0 var(--space-5);
-  }
-
-  .contact-photo img {
-    width: 100%;
-    height: auto;
-    box-shadow: var(--shadow-soft);
   }
 
   @media (max-width: 860px) {

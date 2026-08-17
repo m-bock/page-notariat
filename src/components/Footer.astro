@@ -1,4 +1,7 @@
 ---
+import ContactLines from './ContactLines.astro';
+import OpeningHours from './OpeningHours.astro';
+import PostalAddress from './PostalAddress.astro';
 import { site } from '../data/site';
 import { withBase } from '../lib/paths';
 ---
@@ -8,23 +11,19 @@ import { withBase } from '../lib/paths';
     <div>
       <h2 class="footer-title">{site.name}</h2>
       <p>
-        {site.address.street}<br />
-        {site.address.zip} {site.address.city}
+        <PostalAddress />
       </p>
     </div>
     <div>
       <h2 class="footer-title">Geschäftszeiten</h2>
       <p>
-        {site.hours.label}:<br />
-        {site.hours.time}
+        <OpeningHours />
       </p>
     </div>
     <div>
       <h2 class="footer-title">Kontakt</h2>
       <p>
-        Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
-        Telefax: {site.fax}<br />
-        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+        <ContactLines />
       </p>
     </div>
   </div>

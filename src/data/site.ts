@@ -32,6 +32,8 @@ export const site = {
     'So einfach wie nötig, so verständlich wie möglich. Vereinbaren Sie einen Termin.',
 } as const;
 
+export const emailHref = `mailto:${site.email}`;
+
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/ueber-uns', label: 'Über uns' },
@@ -153,6 +155,19 @@ export const questionnaires = [
     href: '/files/fragebogen-vorsorgevollmacht-patientenverfuegung.pdf',
   },
 ] as const;
+
+export type Questionnaire = (typeof questionnaires)[number];
+
+/** Questionnaires of a service section and/or with the given ids, in data order. */
+export function findQuestionnaires(filter: {
+  section?: string;
+  ids?: readonly string[];
+}): readonly Questionnaire[] {
+  const { section, ids } = filter;
+  return questionnaires.filter(
+    (q) => (!section || q.section === section) && (!ids || ids.includes(q.id)),
+  );
+}
 
 export type TeamMember = {
   name: string;

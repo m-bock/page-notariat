@@ -1,26 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLines from '../components/ContactLines.astro';
+import PageHero from '../components/PageHero.astro';
+import PostalAddress from '../components/PostalAddress.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title={`Impressum | ${site.name}`} description="Impressum und Pflichtangaben der Notarin Julia Schellenbach.">
-  <section class="page-hero">
-    <div class="container">
-      <h1>Impressum und Pflichtangaben</h1>
-    </div>
-  </section>
+<BaseLayout pageTitle="Impressum" description="Impressum und Pflichtangaben der Notarin Julia Schellenbach.">
+  <PageHero title="Impressum und Pflichtangaben" />
 
   <section class="section">
     <div class="container prose narrow">
       <p>
-        {site.name}<br />
-        {site.address.street}<br />
-        {site.address.zip} {site.address.city}
+        <PostalAddress name={site.name} />
       </p>
       <p>
-        Telefon: {site.phone}<br />
-        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
-        USt.-ID: {site.vatId}
+        <ContactLines linkPhone={false} showFax={false}>
+          <br />USt.-ID: {site.vatId}
+        </ContactLines>
       </p>
 
       <h2>Zuständige Kammer</h2>
@@ -76,9 +73,3 @@ import { site } from '../data/site';
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .narrow {
-    max-width: 46rem;
-  }
-</style>
