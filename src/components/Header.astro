@@ -91,7 +91,12 @@ const pathname = basePath && rawPath.startsWith(basePath)
 <script>
   const toggle = document.querySelector('[data-nav-toggle]');
   const navEl = document.querySelector('[data-nav]');
-  if (toggle && navEl) {
+  if (!toggle || !navEl) {
+    console.error('[header] Navigation konnte nicht initialisiert werden', {
+      toggle: Boolean(toggle),
+      nav: Boolean(navEl),
+    });
+  } else {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));

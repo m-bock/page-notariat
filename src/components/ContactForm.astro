@@ -4,6 +4,12 @@ import { withBase } from '../lib/paths';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const privacyHref = withBase('/datenschutz');
+
+if (!accessKey) {
+  console.warn(
+    '[contact-form] PUBLIC_WEB3FORMS_KEY is not set – the contact form is rendered disabled with a mailto/phone fallback.'
+  );
+}
 ---
 
 <section class="form-wrap" id="kontaktformular" data-contact-form>
@@ -70,44 +76,91 @@ const privacyHref = withBase('/datenschutz');
 </section>
 
 <script>
+  const SUBMIT_LABEL = 'Kontaktanfrage senden';
+  const REQUEST_TIMEOUT_MS = 15000;
+  const ERROR_MESSAGE =
+    'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.';
+  const NOT_CONFIGURED_MESSAGE =
+    'Das Kontaktformular ist derzeit nicht verfügbar. Bitte kontaktieren Sie uns per E-Mail oder telefonisch.';
+
   const root = document.querySelector('[data-contact-form]');
   const form = root?.querySelector('[data-form]') as HTMLFormElement | null;
   const status = root?.querySelector('[data-status]') as HTMLElement | null;
   const success = root?.querySelector('[data-success]') as HTMLElement | null;
   const submit = root?.querySelector('[data-submit]') as HTMLButtonElement | null;
 
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!form || !status || !success || !submit) return;
+  function showError(message: string) {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = message;
+    status.className = 'form-status is-error';
+  }
 
-    const key = (form.elements.namedItem('access_key') as HTMLInputElement)?.value;
-    if (!key) return;
-
-    status.hidden = true;
-    success.hidden = true;
-    submit.disabled = true;
-    submit.textContent = 'Wird gesendet…';
-
+  async function readErrorMessage(response: Response): Promise<string> {
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: new FormData(form),
-      });
       const data = await response.json();
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Senden fehlgeschlagen');
-      }
-      form.hidden = true;
-      success.hidden = false;
-    } catch {
-      status.hidden = false;
-      status.textContent =
-        'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.';
-      status.className = 'form-status is-error';
-      submit.disabled = false;
-      submit.textContent = 'Kontaktanfrage senden';
+      if (data && typeof data.message === 'string' && data.message) return data.message;
+    } catch (error) {
+      console.error('[contact-form] Antwort konnte nicht als JSON gelesen werden', error);
     }
-  });
+    return `HTTP ${response.status} ${response.statusText}`.trim();
+  }
+
+  if (!form || !status || !success || !submit) {
+    console.error('[contact-form] Erwartete Formularelemente fehlen', {
+      form: Boolean(form),
+      status: Boolean(status),
+      success: Boolean(success),
+      submit: Boolean(submit),
+    });
+  } else {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const key = (form.elements.namedItem('access_key') as HTMLInputElement | null)?.value;
+      if (!key) {
+        console.error('[contact-form] PUBLIC_WEB3FORMS_KEY ist nicht gesetzt');
+        showError(NOT_CONFIGURED_MESSAGE);
+        submit.disabled = true;
+        return;
+      }
+
+      status.hidden = true;
+      success.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'Wird gesendet…';
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form),
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Web3Forms lehnte die Anfrage ab: ${await readErrorMessage(response)}`);
+        }
+
+        const data = await response.json();
+        if (!data?.success) {
+          throw new Error(`Web3Forms meldete einen Fehler: ${data?.message ?? 'unbekannt'}`);
+        }
+
+        form.hidden = true;
+        success.hidden = false;
+      } catch (error) {
+        console.error('[contact-form] Senden fehlgeschlagen', error);
+        showError(ERROR_MESSAGE);
+        submit.disabled = false;
+      } finally {
+        clearTimeout(timeout);
+        submit.textContent = SUBMIT_LABEL;
+      }
+    });
+  }
 </script>
 
 <style>
