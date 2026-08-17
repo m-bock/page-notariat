@@ -1,12 +1,8 @@
 ---
 import { nav, site } from '../data/site';
-import { withBase } from '../lib/paths';
+import { toSitePath, withBase } from '../lib/paths';
 
-const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '';
-const rawPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const pathname = basePath && rawPath.startsWith(basePath)
-  ? rawPath.slice(basePath.length) || '/'
-  : rawPath;
+const pathname = toSitePath(Astro.url.pathname);
 ---
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>

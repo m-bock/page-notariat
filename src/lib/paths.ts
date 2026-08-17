@@ -6,3 +6,11 @@ export function withBase(path = '/'): string {
   const clean = path.startsWith('/') ? path.slice(1) : path;
   return `${normalizedBase}${clean}`;
 }
+
+/** Turn a request pathname into a base-free, trailing-slash-free site path. */
+export function toSitePath(pathname: string): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const raw = pathname.replace(/\/$/, '') || '/';
+  if (base && raw.startsWith(base)) return raw.slice(base.length) || '/';
+  return raw;
+}
