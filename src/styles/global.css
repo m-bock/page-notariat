@@ -187,6 +187,10 @@ li {
   margin-bottom: var(--space-3);
 }
 
+.eyebrow-soft {
+  color: var(--color-accent-soft);
+}
+
 .prose :where(h2, h3) {
   margin-top: var(--space-6);
 }
